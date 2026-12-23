@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sagar Family Restaurant — Digital Menu &amp; WhatsApp Ordering</title>
+  <meta name="description" content="Explore our fresh menu and order directly on WhatsApp from Sagar Family Restaurant." />
+
+  <!-- Editorial display + clean modern UI fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ── Restaurant Header & Hero Banner ───────────────────────────── -->
+  <header class="hero" id="top">
+    <img class="hero__bg" id="heroImage" src="" alt="" />
+    <div class="hero__scrim"></div>
+
+    <div class="container hero__inner">
+      <div class="hero__top-bar">
+        <span class="hero__cuisine-badge" id="cuisineBadge">100% Pure Vegetarian &bull; Since 1982</span>
+        <span class="status-pill" id="openStatusPill" aria-live="polite">
+          <span class="status-pill__dot"></span>
+          <span id="openStatusText">Open Daily</span>
+        </span>
+      </div>
+
+      <div class="hero__content">
+        <h1 class="hero__title" id="restaurantName">Sagar Family Restaurant</h1>
+        <p class="hero__tagline" id="restaurantTagline">
+          A house of pure vegetarian food &mdash; serving families since 1982
+        </p>
+
+        <div class="hero__meta">
+          <div class="meta-chip" title="Opening hours">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="hoursText">12:00 PM - 11:00 PM (Last order 10:45 PM)</span>
+          </div>
+
+          <a class="meta-chip meta-chip--link" id="phoneLink" href="tel:+919064025223">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span id="phoneText">+91 9064025223</span>
+          </a>
+
+          <a class="meta-chip meta-chip--link" id="emailLink" href="mailto:sagarsiliguri@gmail.com">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <span id="emailText">sagarsiliguri@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Sticky Navigation: Search, Veg Toggle & Category Tabs ─────── -->
+  <nav class="menu-controls" aria-label="Menu filters">
+    <div class="container menu-controls__inner">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-box__icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-box__input"
+            placeholder="Search dishes, paneer, biryani..."
+            aria-label="Search menu items"
+          />
+          <button type="button" class="search-box__clear" id="searchClearBtn" aria-label="Clear search" hidden>
+            &times;
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="veg-toggle"
+          id="chefOnlyToggle"
+          aria-pressed="false"
+          title="Show chef recommended dishes only"
+        >
+          <span class="filter-dot filter-dot--chef" aria-hidden="true"></span>
+          <span>Chef's Picks</span>
+        </button>
+
+        <button
+          type="button"
+          class="veg-toggle"
+          id="spicyOnlyToggle"
+          aria-pressed="false"
+          title="Show spicy dishes only"
+        >
+          <span class="filter-dot filter-dot--spicy" aria-hidden="true"></span>
+          <span>Spicy</span>
+        </button>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Menu categories">
+        <!-- Populated from config.js -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Menu Grid ─────────────────────────────────────────────────── -->
+  <main class="container main-content">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title" id="activeCategoryTitle">All Dishes</h2>
+        <p class="section-subtitle" id="dishCountText">Loading menu...</p>
+      </div>
+      <span class="table-indicator" id="tableIndicator" hidden>
+        Table <strong id="tableIndicatorNum"></strong>
+      </span>
+    </div>
+
+    <div class="menu-sections" id="menuGrid">
+      <!-- Category sections & dish cards rendered dynamically from config.js -->
+    </div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-state__icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h3 class="empty-state__title">No dishes match your filter</h3>
+      <p class="empty-state__desc">Try another keyword or clear your active filters to browse the full menu.</p>
+      <button type="button" class="btn btn--secondary" id="resetFiltersBtn">Reset Filters</button>
+    </div>
+  </main>
+
+  <!-- ── Footer ────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <h3 class="site-footer__title" id="footerRestaurantName">Sagar Family Restaurant</h3>
+        <p class="site-footer__address" id="footerAddress"></p>
+        <p class="site-footer__hours">
+          <span id="footerDays">Open Daily</span> &bull; <span id="footerHours">12:00 PM - 11:00 PM</span>
+        </p>
+      </div>
+
+      <div class="site-footer__contact">
+        <a id="footerPhone" href="tel:+919064025223">+91 9064025223</a>
+        <a id="footerEmail" href="mailto:sagarsiliguri@gmail.com">sagarsiliguri@gmail.com</a>
+        <button type="button" class="qr-trigger-btn" id="openQrModalBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Get Table QR Code
+        </button>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <div class="footer-notes" id="footerNotes"></div>
+      <span>Order easily via WhatsApp &mdash; instant confirmation, zero app download.</span>
+    </div>
+  </footer>
+
+  <!-- ── Sticky Floating Cart Bar ──────────────────────────────────── -->
+  <div class="cart-bar-wrap" id="cartBarWrap" hidden>
+    <button type="button" class="cart-bar" id="openCartBtn" aria-label="Open order summary">
+      <div class="cart-bar__left">
+        <span class="cart-bar__count" id="cartBarCount">0</span>
+        <div class="cart-bar__summary">
+          <span class="cart-bar__items" id="cartBarItemsLabel">0 items</span>
+          <span class="cart-bar__total" id="cartBarTotal">₹0</span>
+        </div>
+      </div>
+      <span class="cart-bar__cta">
+        View Order
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- ── Order Summary Modal / Drawer ──────────────────────────────── -->
+  <div class="modal-backdrop" id="cartModal" hidden aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+      <div class="modal-sheet__handle" aria-hidden="true"></div>
+      <div class="modal-sheet__header">
+        <div>
+          <h2 class="modal-sheet__title" id="cartModalTitle">Your Order</h2>
+          <p class="modal-sheet__subtitle" id="cartModalSubtitle">Review dishes &amp; send on WhatsApp</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeCartModalBtn" aria-label="Close order summary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-sheet__body">
+        <!-- Cart Items -->
+        <div class="cart-items-section">
+          <div class="cart-section-head">
+            <h3 class="cart-section-title">Selected Items</h3>
+            <button type="button" class="text-link-btn" id="clearCartBtn">Clear All</button>
+          </div>
+          <ul class="cart-items-list" id="cartItemsList"></ul>
+        </div>
+
+        <!-- Customer Details Form -->
+        <form class="order-form" id="orderForm" novalidate>
+          <div class="order-type-toggle" role="radiogroup" aria-label="Order type">
+            <button type="button" class="order-type-btn is-active" data-order-type="dine-in" aria-pressed="true">
+              Dine-In (Table)
+            </button>
+            <button type="button" class="order-type-btn" data-order-type="delivery" aria-pressed="false">
+              Delivery / Takeaway
+            </button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="customerName">Your Name <span class="req">*</span></label>
+              <input
+                type="text"
+                id="customerName"
+                name="customerName"
+                placeholder="e.g., Rahul Sharma"
+                autocomplete="name"
+                required
+              />
+              <span class="field-error" id="nameError"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="customerLocation" id="locationLabel">Table Number <span class="req">*</span></label>
+              <input
+                type="text"
+                id="customerLocation"
+                name="customerLocation"
+                placeholder="e.g., Table 4"
+                required
+              />
+              <span class="field-error" id="locationError"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="cookingNotes">Cooking Instructions <span class="opt">(optional)</span></label>
+            <textarea
+              id="cookingNotes"
+              name="cookingNotes"
+              rows="2"
+              placeholder="Less spicy, no onions, extra mint chutney..."
+            ></textarea>
+          </div>
+        </form>
+
+        <!-- Bill Breakdown -->
+        <div class="bill-box" id="billBox">
+          <div class="bill-row">
+            <span>Item Subtotal</span>
+            <span id="billSubtotal">₹0</span>
+          </div>
+          <div class="bill-row" id="billPackagingRow" hidden>
+            <span>Packaging Charge</span>
+            <span id="billPackaging">₹0</span>
+          </div>
+          <div class="bill-row" id="billGstRow" hidden>
+            <span id="billGstLabel">GST (0%)</span>
+            <span id="billGst">₹0</span>
+          </div>
+          <div class="bill-row bill-row--total">
+            <span>Grand Total</span>
+            <span id="billGrandTotal">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-sheet__footer">
+        <button type="button" class="btn btn--whatsapp btn--block" id="sendWhatsAppBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+          </svg>
+          Send Order on WhatsApp &bull; <span id="sendWhatsAppTotal">₹0</span>
+        </button>
+        <p class="modal-note">You will review the formatted message in WhatsApp before sending.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Table QR Code Generator Modal ─────────────────────────────── -->
+  <div class="modal-backdrop" id="qrModal" hidden aria-hidden="true">
+    <div class="modal-sheet modal-sheet--compact" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+      <div class="modal-sheet__handle" aria-hidden="true"></div>
+      <div class="modal-sheet__header">
+        <div>
+          <h2 class="modal-sheet__title" id="qrModalTitle">Table QR Code</h2>
+          <p class="modal-sheet__subtitle">Print &amp; place on tables for instant ordering</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeQrModalBtn" aria-label="Close QR generator">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-sheet__body qr-body">
+        <div class="qr-card-preview">
+          <canvas id="qrPosterCanvas" width="600" height="760" aria-label="Printable table QR code preview"></canvas>
+          <p class="qr-error-msg" id="qrErrorMsg" hidden>
+            QR library could not load (please check your internet connection and reopen).
+          </p>
+        </div>
+
+        <div class="form-row qr-inputs">
+          <div class="form-field">
+            <label for="qrTableInput">Table # <span class="opt">(optional)</span></label>
+            <input type="text" id="qrTableInput" placeholder="e.g., 5" maxlength="12" />
+          </div>
+          <div class="form-field form-field--wide">
+            <label for="qrUrlInput">Menu Website URL</label>
+            <input type="url" id="qrUrlInput" placeholder="https://your-site.netlify.app" />
+          </div>
+        </div>
+        <p class="qr-tip">Tip: Adding a table number appends <code id="qrTipCode">?table=5</code> so guests' table number auto-fills when they scan!</p>
+      </div>
+
+      <div class="modal-sheet__footer qr-footer">
+        <button type="button" class="btn btn--secondary" id="copyQrLinkBtn">Copy Link</button>
+        <button type="button" class="btn btn--primary" id="downloadQrBtn">Download QR (PNG)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Subtle Toast Notification ─────────────────────────────────── -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Free lightweight QR Code library (with graceful fallback handled in app.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+
+  <!-- Edit restaurant details, prices, categories & images in config.js -->
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
